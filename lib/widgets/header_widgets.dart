@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 
 class HeaderWidget extends StatelessWidget {
   final String name;
   final String role;
   final int level;
-  const HeaderWidget({super.key, required this.name, required this.role, required this.level});
+  final String rank;
+  const HeaderWidget({super.key, required this.name, required this.role, required this.level, required this.rank });
 
   @override
   Widget build(BuildContext context) {
@@ -12,8 +15,8 @@ class HeaderWidget extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [const Color.fromARGB(255, 26, 11, 193), const Color.fromARGB(255, 215, 54, 75)],
-          begin: .topStart,
-          end: .bottomEnd
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight
         ),
         borderRadius: BorderRadius.circular(16)
       ),
@@ -42,7 +45,7 @@ class HeaderWidget extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.amberAccent,
                     fontSize: 15,
-                    fontWeight: .bold
+                    fontWeight: FontWeight.bold
                   ),
                   ),
                 ),
@@ -68,8 +71,22 @@ class HeaderWidget extends StatelessWidget {
                 ),),
               ],
             ),
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.blue.withAlpha(32),
+              borderRadius: BorderRadius.circular(4)
+            ),
+            child: Text(
+              rank,
+              style: GoogleFonts.bubblegumSans(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: Colors.blue
+              ),
+            )
           )
-
         ],
       ),
     );
